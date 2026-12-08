@@ -1,0 +1,13 @@
+employee_id,email,full_name,department,title,manager_email,employment_type,status,start_date,termination_date,contract_end_date
+EMP001,alice.chen@acmecorp.example,Alice Chen,Finance,AP Specialist,diana.brooks@acmecorp.example,FTE,Active,2022-03-14,,
+EMP002,marcus.vance@acmecorp.example,Marcus Vance,Engineering,Senior DevOps Engineer,raj.patel@acmecorp.example,FTE,Active,2021-07-01,,
+EMP003,priya.nair@acmecorp.example,Priya Nair,Finance,Treasury Analyst,diana.brooks@acmecorp.example,FTE,Terminated,2020-05-10,2026-10-15,
+EMP004,david.kim@acmecorp.example,David Kim,IT Operations,Systems Administrator,raj.patel@acmecorp.example,FTE,Active,2023-01-09,,
+EMP005,elena.rostova@acmecorp.example,Elena Rostova,Procurement,Vendor Manager,samir.khan@acmecorp.example,FTE,Active,2022-09-19,,
+EMP006,jordan.ellis@acmecorp.example,Jordan Ellis,Security,IAM Engineer,ciso@acmecorp.example,FTE,Active,2023-06-05,,
+EMP007,tomas.silva@acmecorp.example,Tomas Silva,Engineering,Cloud Consultant,raj.patel@acmecorp.example,Contractor,Active,2026-01-15,,2026-11-01
+EMP008,hannah.wright@acmecorp.example,Hannah Wright,Finance,Controller,cfo@acmecorp.example,FTE,Active,2019-11-04,,
+EMP009,kevin.brooks@acmecorp.example,Kevin Brooks,Sales,Account Executive,vp.sales@acmecorp.example,FTE,Active,2024-02-12,,
+EMP010,sofia.mendez@acmecorp.example,Sofia Mendez,HR,HRIS Administrator,chro@acmecorp.example,FTE,Terminated,2021-08-23,2026-11-20,
+EMP011,liam.oconnor@acmecorp.example,Liam O'Connor,Engineering,Software Engineer,raj.patel@acmecorp.example,FTE,Active,2024-04-01,,
+EMP012,nina.patel@acmecorp.example,Nina Patel,Security,GRC Analyst,ciso@acmecorp.example,FTE,Active,2023-09-11,,

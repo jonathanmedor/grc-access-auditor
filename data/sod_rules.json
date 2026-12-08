@@ -1,0 +1,42 @@
+[
+  {
+    "rule_id": "SOD-001",
+    "name": "Vendor Creation vs. Payment Approval",
+    "description": "A single user must not be able to both create vendors and approve payments (risk of fictitious vendor fraud).",
+    "severity": "Critical",
+    "framework_refs": ["SOX ITGC", "ISO 27001 A.5.3", "NIST 800-53 AC-5"],
+    "conflicting_roles": ["AP_Vendor_Create", "AP_Payment_Approve"]
+  },
+  {
+    "rule_id": "SOD-002",
+    "name": "Code Commit vs. Production Deployment",
+    "description": "Developers who write and commit application code must not hold direct production deployment admin rights without independent review.",
+    "severity": "High",
+    "framework_refs": ["SOC 2 CC8.1", "NIST 800-53 AC-5", "ISO 27001 A.8.32"],
+    "conflicting_roles": ["Code_Committer", "Prod_Deploy_Admin"]
+  },
+  {
+    "rule_id": "SOD-003",
+    "name": "IAM Administration vs. Audit Log Administration",
+    "description": "Users with privileged IAM administrative access must not also administer security audit logs (risk of concealing unauthorized changes).",
+    "severity": "Critical",
+    "framework_refs": ["NIST 800-53 AC-5", "NIST 800-53 AU-9", "SOC 2 CC6.1"],
+    "conflicting_roles": ["IAM_Admin", "Audit_Log_Admin"]
+  },
+  {
+    "rule_id": "SOD-004",
+    "name": "Purchase Order Creation vs. Approval",
+    "description": "Users who create purchase orders must not also hold authority to approve purchase orders.",
+    "severity": "High",
+    "framework_refs": ["SOX ITGC", "ISO 27001 A.5.3"],
+    "conflicting_roles": ["PO_Creator", "PO_Approver"]
+  },
+  {
+    "rule_id": "SOD-005",
+    "name": "User Provisioning vs. Access Review Approval",
+    "description": "IAM personnel who provision user accounts must not also approve periodic user access reviews.",
+    "severity": "High",
+    "framework_refs": ["SOC 2 CC6.2", "NIST 800-53 AC-2", "ISO 27001 A.5.18"],
+    "conflicting_roles": ["IAM_User_Provisioner", "Access_Review_Approver"]
+  }
+]

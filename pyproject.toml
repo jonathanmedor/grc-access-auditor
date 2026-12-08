@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grc-access-auditor"
+version = "1.0.0"
+description = "Automated User Access Review (UAR) and Segregation of Duties (SoD) auditing tool for Cybersecurity & GRC teams."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["cybersecurity", "grc", "access-review", "sod", "iam", "compliance", "audit"]
+
+[project.scripts]
+grc-access-auditor = "grc_access_auditor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

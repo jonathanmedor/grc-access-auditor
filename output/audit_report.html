@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRC Access Review &amp; SoD Audit Report</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem;
+      line-height: 1.45;
+    }
+    .container { max-width: 1400px; margin: 0 auto; }
+    h1 { margin: 0 0 0.25rem 0; font-size: 1.75rem; }
+    .subtitle { color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .card .label { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .card .value { font-size: 1.9rem; font-weight: 700; margin-top: 0.25rem; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+    select, input {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.9rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.88rem;
+    }
+    th {
+      background: #0b1220;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    small { color: var(--muted); }
+    code { color: #38bdf8; }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>User Access Review &amp; Segregation of Duties (SoD) Report</h1>
+    <div class="subtitle">
+      As-of Date: <strong>2026-12-08</strong> &middot;
+      Stale Policy: <strong>&gt;90 days</strong> &middot;
+      HR Records: <strong>12</strong> &middot;
+      Active Entitlements Audited: <strong>19</strong>
+    </div>
+
+    <div class="cards">
+      <div class="card"><div class="label">Total Findings</div><div class="value">15</div></div>
+      <div class="card"><div class="label">Critical</div><div class="value" style="color:#f87171">7</div></div>
+      <div class="card"><div class="label">High</div><div class="value" style="color:#fb923c">6</div></div>
+      <div class="card"><div class="label">Medium</div><div class="value" style="color:#facc15">2</div></div>
+      <div class="card"><div class="label">Low</div><div class="value" style="color:#60a5fa">0</div></div>
+    </div>
+
+    <div class="controls">
+      <select id="sevFilter">
+        <option value="">All Severities</option>
+        <option value="Critical">Critical</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select id="catFilter">
+        <option value="">All Categories</option>
+        <option value="Expired Contractor Access">Expired Contractor Access (1)</option>
+<option value="Orphaned Account">Orphaned Account (2)</option>
+<option value="Privileged MFA Gap">Privileged MFA Gap (2)</option>
+<option value="Segregation of Duties">Segregation of Duties (5)</option>
+<option value="Stale Account">Stale Account (3)</option>
+<option value="Terminated User Access">Terminated User Access (2)</option>
+      </select>
+      <input id="searchBox" type="text" placeholder="Search user, system, role, framework..." />
+    </div>
+
+    <table id="findingsTable">
+      <thead>
+        <tr>
+          <th>ID / Check</th>
+          <th>Severity</th>
+          <th>Category</th>
+          <th>Identity</th>
+          <th>System &amp; Role</th>
+          <th>Finding Details</th>
+          <th>Frameworks</th>
+          <th>Recommended Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+            <tr data-severity="Critical" data-category="Orphaned Account">
+              <td><code>FND-001</code><br><small>UAR-ORPHAN-001</small></td>
+              <td><span class="badge" style="background:#dc2626">Critical</span></td>
+              <td>Orphaned Account</td>
+              <td><strong>Unmatched / External</strong><br><small>svc.legacy.sync@acmecorp.example</small><br><small>Unknown</small></td>
+              <td>AWS-Prod<br><small>S3_Full_Admin</small></td>
+              <td><strong>Active account not matched to HR roster in AWS-Prod</strong><br><small>Account ACC1019 (S3_Full_Admin, privileged=True) has no corresponding record in the HR directory. Verify whether this is an undocumented service account, vendor account, or unauthorized identity.</small></td>
+              <td><small>NIST 800-53 AC-2, CIS Control 5.3, ISO 27001 A.5.16</small></td>
+              <td><small>Identify business owner and register in IAM inventory, or disable account within 5 business days.</small></td>
+            </tr>
+            
+            <tr data-severity="Critical" data-category="Privileged MFA Gap">
+              <td><code>FND-002</code><br><small>UAR-MFA-001</small></td>
+              <td><span class="badge" style="background:#dc2626">Critical</span></td>
+              <td>Privileged MFA Gap</td>
+              <td><strong>David Kim</strong><br><small>david.kim@acmecorp.example</small><br><small>IT Operations</small></td>
+              <td>AWS-Prod<br><small>IAM_Admin</small></td>
+              <td><strong>Privileged account in AWS-Prod does not enforce MFA</strong><br><small>Account ACC1007 holds privileged role &#x27;IAM_Admin&#x27; in AWS-Prod with mfa_enabled=False.</small></td>
+              <td><small>NIST 800-53 IA-2(1), CIS Control 6.5, SOC 2 CC6.1, ISO 27001 A.8.5</small></td>
+              <td><small>Enforce phishing-resistant MFA immediately or migrate to a managed secret/workload identity if this is a service account.</small></td>
+            </tr>
+            
+            <tr data-severity="Critical" data-category="Privileged MFA Gap">
+              <td><code>FND-003</code><br><small>UAR-MFA-001</small></td>
+              <td><span class="badge" style="background:#dc2626">Critical</span></td>
+              <td>Privileged MFA Gap</td>
+              <td><strong>Unmatched / External</strong><br><small>svc.legacy.sync@acmecorp.example</small><br><small>Unknown</small></td>
+              <td>AWS-Prod<br><small>S3_Full_Admin</small></td>
+              <td><strong>Privileged account in AWS-Prod does not enforce MFA</strong><br><small>Account ACC1019 holds privileged role &#x27;S3_Full_Admin&#x27; in AWS-Prod with mfa_enabled=False.</small></td>
+              <td><small>NIST 800-53 IA-2(1), CIS Control 6.5, SOC 2 CC6.1, ISO 27001 A.8.5</small></td>
+              <td><small>Enforce phishing-resistant MFA immediately or migrate to a managed secret/workload identity if this is a service account.</small></td>
+            </tr>
+            
+            <tr data-severity="Critical" data-category="Segregation of Duties">
+              <td><code>FND-004</code><br><small>SOD-001</small></td>
+              <td><span class="badge" style="background:#dc2626">Critical</span></td>
+              <td>Segregation of Duties</td>
+              <td><strong>Alice Chen</strong><br><small>alice.chen@acmecorp.example</small><br><small>Finance</small></td>
+              <td>ERP-Finance<br><small>AP_Payment_Approve, AP_Vendor_Create</small></td>
+              <td><strong>SoD conflict: Vendor Creation vs. Payment Approval</strong><br><small>User holds conflicting active roles (AP_Payment_Approve, AP_Vendor_Create) across ERP-Finance. A single user must not be able to both create vendors and approve payments (risk of fictitious vendor fraud).</small></td>
+              <td><small>SOX ITGC, ISO 27001 A.5.3, NIST 800-53 AC-5</small></td>
+              <td><small>Remove one of the conflicting roles or document an approved compensating control with GRC sign-off.</small></td>
+            </tr>
+            
+            <tr data-severity="Critical" data-category="Segregation of Duties">
+              <td><code>FND-005</code><br><small>SOD-003</small></td>
+              <td><span class="badge" style="background:#dc2626">Critical</span></td>
+              <td>Segregation of Duties</td>
+              <td><strong>David Kim</strong><br><small>david.kim@acmecorp.example</small><br><small>IT Operations</small></td>
+              <td>AWS-Prod, SIEM-Audit<br><small>Audit_Log_Admin, IAM_Admin</small></td>
+              <td><strong>SoD conflict: IAM Administration vs. Audit Log Administration</strong><br><small>User holds conflicting active roles (Audit_Log_Admin, IAM_Admin) across AWS-Prod, SIEM-Audit. Users with privileged IAM administrative access must not also administer security audit logs (risk of concealing unauthorized changes).</small></td>
+              <td><small>NIST 800-53 AC-5, NIST 800-53 AU-9, SOC 2 CC6.1</small></td>
+              <td><small>Remove one of the conflicting roles or document an approved compensating control with GRC sign-off.</small></td>
+            </tr>
+            
+            <tr data-severity="Critical" data-category="Terminated User Access">
+              <td><code>FND-006</code><br><small>UAR-TERM-001</small></td>
+              <td><span class="badge" style="background:#dc2626">Critical</span></td>
+              <td>Terminated User Access</td>
+              <td><strong>Priya Nair</strong><br><small>priya.nair@acmecorp.example</small><br><small>Finance</small></td>
+              <td>ERP-Finance<br><small>Treasury_Wire_Init</small></td>
+              <td><strong>Terminated user retains active access to ERP-Finance</strong><br><small>Account ACC1005 (Treasury_Wire_Init) in ERP-Finance is still Active. Terminated on 2026-10-15 (54 days ago).</small></td>
+              <td><small>SOC 2 CC6.2, NIST 800-53 AC-2(3), ISO 27001 A.5.18, SOX ITGC</small></td>
+              <td><small>Revoke account immediately (SLA: 24 hours) and audit activity since termination date.</small></td>
+            </tr>
+            
+            <tr data-severity="Critical" data-category="Terminated User Access">
+              <td><code>FND-007</code><br><small>UAR-TERM-001</small></td>
+              <td><span class="badge" style="background:#dc2626">Critical</span></td>
+              <td>Terminated User Access</td>
+              <td><strong>Sofia Mendez</strong><br><small>sofia.mendez@acmecorp.example</small><br><small>HR</small></td>
+              <td>Workday-HR<br><small>HR_Payroll_Admin</small></td>
+              <td><strong>Terminated user retains active access to Workday-HR</strong><br><small>Account ACC1016 (HR_Payroll_Admin) in Workday-HR is still Active. Terminated on 2026-11-20 (18 days ago).</small></td>
+              <td><small>SOC 2 CC6.2, NIST 800-53 AC-2(3), ISO 27001 A.5.18, SOX ITGC</small></td>
+              <td><small>Revoke account immediately (SLA: 24 hours) and audit activity since termination date.</small></td>
+            </tr>
+            
+            <tr data-severity="High" data-category="Expired Contractor Access">
+              <td><code>FND-008</code><br><small>UAR-CONTRACT-001</small></td>
+              <td><span class="badge" style="background:#ea580c">High</span></td>
+              <td>Expired Contractor Access</td>
+              <td><strong>Tomas Silva</strong><br><small>tomas.silva@acmecorp.example</small><br><small>Engineering</small></td>
+              <td>AWS-Prod<br><small>Cloud_Engineer</small></td>
+              <td><strong>Contractor retains active AWS-Prod access past contract end date</strong><br><small>Account ACC1013 (Cloud_Engineer) remains Active even though contract ended on 2026-11-01 (37 days overdue).</small></td>
+              <td><small>NIST 800-53 AC-2(2), ISO 27001 A.5.18, SOC 2 CC6.2</small></td>
+              <td><small>Confirm contract extension with manager or revoke access within 48 hours.</small></td>
+            </tr>
+            
+            <tr data-severity="High" data-category="Orphaned Account">
+              <td><code>FND-009</code><br><small>UAR-ORPHAN-001</small></td>
+              <td><span class="badge" style="background:#ea580c">High</span></td>
+              <td>Orphaned Account</td>
+              <td><strong>Unmatched / External</strong><br><small>unknown.vendor@external.example</small><br><small>Unknown</small></td>
+              <td>ERP-Finance<br><small>AP_ReadOnly</small></td>
+              <td><strong>Active account not matched to HR roster in ERP-Finance</strong><br><small>Account ACC1020 (AP_ReadOnly, privileged=False) has no corresponding record in the HR directory. Verify whether this is an undocumented service account, vendor account, or unauthorized identity.</small></td>
+              <td><small>NIST 800-53 AC-2, CIS Control 5.3, ISO 27001 A.5.16</small></td>
+              <td><small>Identify business owner and register in IAM inventory, or disable account within 5 business days.</small></td>
+            </tr>
+            
+            <tr data-severity="High" data-category="Segregation of Duties">
+              <td><code>FND-010</code><br><small>SOD-004</small></td>
+              <td><span class="badge" style="background:#ea580c">High</span></td>
+              <td>Segregation of Duties</td>
+              <td><strong>Elena Rostova</strong><br><small>elena.rostova@acmecorp.example</small><br><small>Procurement</small></td>
+              <td>ERP-Procurement<br><small>PO_Approver, PO_Creator</small></td>
+              <td><strong>SoD conflict: Purchase Order Creation vs. Approval</strong><br><small>User holds conflicting active roles (PO_Approver, PO_Creator) across ERP-Procurement. Users who create purchase orders must not also hold authority to approve purchase orders.</small></td>
+              <td><small>SOX ITGC, ISO 27001 A.5.3</small></td>
+              <td><small>Remove one of the conflicting roles or document an approved compensating control with GRC sign-off.</small></td>
+            </tr>
+            
+            <tr data-severity="High" data-category="Segregation of Duties">
+              <td><code>FND-011</code><br><small>SOD-005</small></td>
+              <td><span class="badge" style="background:#ea580c">High</span></td>
+              <td>Segregation of Duties</td>
+              <td><strong>Jordan Ellis</strong><br><small>jordan.ellis@acmecorp.example</small><br><small>Security</small></td>
+              <td>Okta-SSO<br><small>Access_Review_Approver, IAM_User_Provisioner</small></td>
+              <td><strong>SoD conflict: User Provisioning vs. Access Review Approval</strong><br><small>User holds conflicting active roles (Access_Review_Approver, IAM_User_Provisioner) across Okta-SSO. IAM personnel who provision user accounts must not also approve periodic user access reviews.</small></td>
+              <td><small>SOC 2 CC6.2, NIST 800-53 AC-2, ISO 27001 A.5.18</small></td>
+              <td><small>Remove one of the conflicting roles or document an approved compensating control with GRC sign-off.</small></td>
+            </tr>
+            
+            <tr data-severity="High" data-category="Segregation of Duties">
+              <td><code>FND-012</code><br><small>SOD-002</small></td>
+              <td><span class="badge" style="background:#ea580c">High</span></td>
+              <td>Segregation of Duties</td>
+              <td><strong>Marcus Vance</strong><br><small>marcus.vance@acmecorp.example</small><br><small>Engineering</small></td>
+              <td>AWS-Prod, GitHub-Enterprise<br><small>Code_Committer, Prod_Deploy_Admin</small></td>
+              <td><strong>SoD conflict: Code Commit vs. Production Deployment</strong><br><small>User holds conflicting active roles (Code_Committer, Prod_Deploy_Admin) across AWS-Prod, GitHub-Enterprise. Developers who write and commit application code must not hold direct production deployment admin rights without independent review.</small></td>
+              <td><small>SOC 2 CC8.1, NIST 800-53 AC-5, ISO 27001 A.8.32</small></td>
+              <td><small>Remove one of the conflicting roles or document an approved compensating control with GRC sign-off.</small></td>
+            </tr>
+            
+            <tr data-severity="High" data-category="Stale Account">
+              <td><code>FND-013</code><br><small>UAR-STALE-001</small></td>
+              <td><span class="badge" style="background:#ea580c">High</span></td>
+              <td>Stale Account</td>
+              <td><strong>Unmatched / External</strong><br><small>svc.legacy.sync@acmecorp.example</small><br><small>Unknown</small></td>
+              <td>AWS-Prod<br><small>S3_Full_Admin</small></td>
+              <td><strong>Inactive account in AWS-Prod (250 days since last login)</strong><br><small>Account ACC1019 (S3_Full_Admin, privileged=True) last logged in on 2026-04-02 (250 days ago, exceeding 90-day policy).</small></td>
+              <td><small>NIST 800-53 AC-2(3), CIS Control 5.3, ISO 27001 A.5.18</small></td>
+              <td><small>Disable inactive entitlement and require manager re-approval if access is still needed.</small></td>
+            </tr>
+            
+            <tr data-severity="Medium" data-category="Stale Account">
+              <td><code>FND-014</code><br><small>UAR-STALE-001</small></td>
+              <td><span class="badge" style="background:#ca8a04">Medium</span></td>
+              <td>Stale Account</td>
+              <td><strong>Kevin Brooks</strong><br><small>kevin.brooks@acmecorp.example</small><br><small>Sales</small></td>
+              <td>CRM-Sales<br><small>Sales_Rep</small></td>
+              <td><strong>Inactive account in CRM-Sales (176 days since last login)</strong><br><small>Account ACC1015 (Sales_Rep, privileged=False) last logged in on 2026-06-15 (176 days ago, exceeding 90-day policy).</small></td>
+              <td><small>NIST 800-53 AC-2(3), CIS Control 5.3, ISO 27001 A.5.18</small></td>
+              <td><small>Disable inactive entitlement and require manager re-approval if access is still needed.</small></td>
+            </tr>
+            
+            <tr data-severity="Medium" data-category="Stale Account">
+              <td><code>FND-015</code><br><small>UAR-STALE-001</small></td>
+              <td><span class="badge" style="background:#ca8a04">Medium</span></td>
+              <td>Stale Account</td>
+              <td><strong>Unmatched / External</strong><br><small>unknown.vendor@external.example</small><br><small>Unknown</small></td>
+              <td>ERP-Finance<br><small>AP_ReadOnly</small></td>
+              <td><strong>Inactive account in ERP-Finance (120 days since last login)</strong><br><small>Account ACC1020 (AP_ReadOnly, privileged=False) last logged in on 2026-08-10 (120 days ago, exceeding 90-day policy).</small></td>
+              <td><small>NIST 800-53 AC-2(3), CIS Control 5.3, ISO 27001 A.5.18</small></td>
+              <td><small>Disable inactive entitlement and require manager re-approval if access is still needed.</small></td>
+            </tr>
+            
+      </tbody>
+    </table>
+  </div>
+  <script>
+    const sevFilter = document.getElementById('sevFilter');
+    const catFilter = document.getElementById('catFilter');
+    const searchBox = document.getElementById('searchBox');
+    const rows = Array.from(document.querySelectorAll('#findingsTable tbody tr'));
+
+    function applyFilters() {
+      const sev = sevFilter.value;
+      const cat = catFilter.value;
+      const q = searchBox.value.toLowerCase();
+      rows.forEach(row => {
+        const matchSev = !sev || row.dataset.severity === sev;
+        const matchCat = !cat || row.dataset.category === cat;
+        const matchQ = !q || row.textContent.toLowerCase().includes(q);
+        row.style.display = (matchSev && matchCat && matchQ) ? '' : 'none';
+      });
+    }
+
+    sevFilter.addEventListener('change', applyFilters);
+    catFilter.addEventListener('change', applyFilters);
+    searchBox.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
