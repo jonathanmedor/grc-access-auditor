@@ -130,4 +130,4 @@ All HR records, emails, and IAM entitlements in `data/` are 100% synthetic sampl
 
 ## Author & Portfolio
 
-Built by **Jonathan Médor** — explore more about my background and cybersecurity/GRC projects in [About_Jonathan](https://github.com/jonathanmedor/About_Jonathan) or connect on [LinkedIn](https://www.linkedin.com/in/jonathan-medor).
+Built by **Jonathan Médor** — explore more about my background and cybersecurity/GRC projects on [my GitHub profile](https://github.com/jonathanmedor) or connect on [LinkedIn](https://www.linkedin.com/in/jonathan-medor).
