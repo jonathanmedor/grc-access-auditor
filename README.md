@@ -125,3 +125,9 @@ Add or edit rules in `data/sod_rules.json` without changing any Python code:
 ## Disclaimer
 
 All HR records, emails, and IAM entitlements in `data/` are 100% synthetic sample data created for demonstration and testing purposes.
+
+---
+
+## Author & Portfolio
+
+Built by **Jonathan Médor** — explore more about my background and cybersecurity/GRC projects in [About_Jonathan](https://github.com/jonathanmedor/About_Jonathan) or connect on [LinkedIn](https://www.linkedin.com/in/jonathan-medor).
