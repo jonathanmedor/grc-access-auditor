@@ -1,5 +1,7 @@
 # GRC Access Review & Segregation of Duties (SoD) Auditor
 
+<img width="2157" height="1327" alt="UAR and SoD Report Sample" src="https://github.com/user-attachments/assets/215d448f-06fb-4de5-92db-def8bbd7c246" />
+
 A zero-dependency Python CLI tool that automates **User Access Reviews (UAR)** and **Segregation of Duties (SoD)** auditing by reconciling an HR source-of-truth roster against IAM entitlement exports and a configurable SoD conflict matrix.
 
 Designed for Cybersecurity, IAM, and Governance, Risk & Compliance (GRC) teams who need repeatable, auditable evidence without relying on fragile spreadsheets.
